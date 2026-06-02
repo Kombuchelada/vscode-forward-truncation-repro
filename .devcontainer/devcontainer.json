@@ -1,0 +1,14 @@
+{
+    // Minimal repro for VS Code Dev Containers port-forwarding truncating large
+    // HTTP responses to slow readers. See microsoft/vscode-remote-release#9969.
+    //
+    // The server in ../server.js binds to 127.0.0.1 ONLY, so the browser/host
+    // reaches it via VS Code's port forwarding (not Docker's port publishing).
+    // That is the code path under test.
+    "name": "fwd-truncation-repro",
+    "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+    "forwardPorts": [8080],
+    "portsAttributes": {
+        "8080": { "label": "repro-server" }
+    }
+}
